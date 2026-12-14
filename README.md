@@ -52,4 +52,3 @@ Favorites and local environment files are excluded from Git. The app currently u
 ## Credits
 
 APOD content and media are provided by NASA and credited on their respective entries. Planet texture assets are credited in the solar system view. Media and trademarks belong to their respective owners; this project is an independent educational project and is not affiliated with NASA.
-

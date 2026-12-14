@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a12">
+    <title>NASA Explorer — Cosmic Archive</title>
+    <link rel="preconnect" href="https://assets.science.nasa.gov">
+    <link rel="preconnect" href="https://phet.solarsystemscope.com" crossorigin>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/splash.js" defer></script>
+</head>
+<body class="is-loading">
+    <div id="boot-screen" class="boot-screen" role="status" aria-live="polite" aria-label="Loading NASA Explorer">
+        <div class="boot-nebula" aria-hidden="true"></div>
+        <div class="boot-stars" aria-hidden="true"></div>
+        <div class="boot-orbit" aria-hidden="true">
+            <span class="boot-orbit-ring"></span>
+            <span class="boot-orbit-ring boot-orbit-ring-inner"></span>
+            <span class="boot-planet"></span>
+            <span class="boot-moon"></span>
+        </div>
+        <div class="boot-copy">
+            <p class="boot-kicker">NASA EXPLORER <span>／</span> COSMIC ARCHIVE</p>
+            <p class="boot-credit-label">CREATED BY</p>
+            <h1 id="boot-title">ELVEDIN<br>GASHI</h1>
+            <p class="boot-tagline">A PERSONAL WINDOW INTO THE UNIVERSE</p>
+            <div class="boot-loading-line"><span></span></div>
+            <p class="boot-loading-status">CONNECTING TO THE NASA ARCHIVE</p>
+        </div>
+    </div>
+    <div class="starfield" aria-hidden="true"></div>
+    <header id="top" class="topbar">
+        <a class="brand" href="/" aria-label="NASA Explorer home">
+            <span class="brand-mark">N</span>
+            <span>NASA <b>EXPLORER</b></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+            <button id="discover-tab" class="nav-link active" type="button">Discover</button>
+            <button id="favorites-tab" class="nav-link" type="button">Favorites <span id="favorite-count">0</span></button>
+            <a class="nav-link solar-nav" href="#solar-system">Solar System</a>
+            <button id="gesture-toggle" class="gesture-toggle" type="button">START HAND CONTROL</button>
+            <span class="nav-status"><i></i> LIVE ARCHIVE</span>
+        </nav>
+    </header>
+
+    <main id="discover">
+        <section class="intro">
+            <div class="nebula-art" aria-hidden="true">
+                <span class="nebula-cloud nebula-cloud-a"></span>
+                <span class="nebula-cloud nebula-cloud-b"></span>
+                <span class="nebula-cloud nebula-cloud-c"></span>
+                <span class="nebula-ribbon"></span>
+                <i class="nebula-star star-a"></i><i class="nebula-star star-b"></i>
+                <i class="nebula-star star-c"></i><i class="nebula-star star-d"></i>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR WINDOW TO THE UNIVERSE</p>
+            <h1>A new view<br><span>of the universe.</span></h1>
+            <p class="intro-copy">The latest Astronomy Picture of the Day — curated by NASA, discovered by you.</p>
+            <div class="intro-meta"><span class="live-dot"></span><span id="feed-caption">NASA APOD · LAST 7 DAYS</span><span class="meta-divider"></span><span id="result-count">LOADING …</span></div>
+            <p class="intro-credit"><span>CREATED BY</span><strong>ELVEDIN GASHI</strong></p>
+        </section>
+
+        <section class="toolbar" aria-label="Search the archive">
+            <div class="section-heading">
+                <div><p class="eyebrow">THE COSMIC JOURNAL</p><h2>Latest Discoveries</h2></div>
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search this page …" autocomplete="off"><kbd>/</kbd></label>
+            </div>
+            <div class="toolbar-bottom">
+                <p id="status" role="status" aria-live="polite">Connecting to the NASA archive …</p>
+                <div class="pager" aria-label="Archive pages">
+                    <button id="previous-page" class="pager-button" type="button" aria-label="Newer images">←</button>
+                    <span id="page-label">PAGE 01</span>
+                    <button id="next-page" class="pager-button" type="button" aria-label="Older images">→</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery" aria-label="NASA daily images"></section>
+        <p id="empty-state" class="empty-state" hidden>No images on this page match your search.</p>
+        <p class="archive-note">Each card opens the full NASA feature and its explanation. Use the arrows to explore older days.</p>
+
+        <section id="solar-system" class="solar-section" aria-labelledby="solar-title">
+            <div class="solar-heading">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span> OUR COSMIC NEIGHBORHOOD</p>
+                    <h2 id="solar-title">The solar system.<br><span>Within reach.</span></h2>
+                </div>
+                <div class="solar-hand-control">
+                    <p class="solar-intro">Eight planets, one star, endless stories. Choose a world and explore its place in the system.</p>
+                    <button id="solar-hand-toggle" class="gesture-toggle" type="button" aria-pressed="false">HOLD A PLANET IN YOUR HAND</button>
+                    <p id="solar-hand-status" class="solar-hand-status" role="status" aria-live="polite">Your left hand holds the planet · open your right hand, make a fist, then open it to switch.</p>
+                </div>
+            </div>
+
+            <div class="solar-layout">
+                <div class="solar-stage" role="group" aria-label="Animated solar system. Select a planet in its orbit.">
+                    <div class="solar-stars" aria-hidden="true"></div>
+                    <div class="solar-orbits">
+                        <div class="asteroid-belt" aria-hidden="true"></div>
+                        <div class="orbit-track orbit-mercury" style="--diameter: 18%; --duration: 7s; --start-angle: 25deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="mercury" aria-label="Select Mercury" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-venus" style="--diameter: 27%; --duration: 11s; --start-angle: 160deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="venus" aria-label="Select Venus" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-earth" style="--diameter: 36%; --duration: 15s; --start-angle: 70deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="earth" aria-label="Select Earth" aria-pressed="true"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-mars" style="--diameter: 45%; --duration: 20s; --start-angle: 240deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="mars" aria-label="Select Mars" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-jupiter" style="--diameter: 60%; --duration: 34s; --start-angle: 112deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="jupiter" aria-label="Select Jupiter" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-saturn" style="--diameter: 73%; --duration: 46s; --start-angle: 200deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="saturn" aria-label="Select Saturn" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-uranus" style="--diameter: 86%; --duration: 60s; --start-angle: 30deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="uranus" aria-label="Select Uranus" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="orbit-track orbit-neptune" style="--diameter: 98%; --duration: 76s; --start-angle: 275deg;"><div class="orbit-path"></div><div class="orbit-runner"><button class="planet-node" type="button" data-planet="neptune" aria-label="Select Neptune" aria-pressed="false"><span class="planet-dot"></span></button></div></div>
+                        <div class="sun-core"><span class="sun-halo"></span><span class="sun-surface"></span><small>SUN</small></div>
+                    </div>
+                    <span class="stage-coordinate coordinate-top">SOL SYSTEM / 01</span>
+                    <span class="stage-coordinate coordinate-bottom">LIVE ORBITAL VIEW</span>
+                </div>
+
+                <article id="planet-detail" class="planet-detail" aria-live="polite" aria-atomic="true" data-planet="earth">
+                    <div class="planet-detail-top"><span id="planet-order">03 <i>/ 08</i></span><span class="planet-live"><i></i> PLANET PROFILE</span></div>
+                    <div id="planet-portrait" class="planet-portrait" aria-hidden="true"><span class="portrait-glow"></span><span class="portrait-body"><span class="planet-clouds"></span></span></div>
+                    <p id="planet-kind" class="planet-kind">Terrestrial planet</p>
+                    <h3 id="planet-name">Earth</h3>
+                    <p id="planet-description" class="planet-description">Our home and the only known world with life.</p>
+                    <div class="planet-fact"><span>POSITION</span><strong id="planet-position">3rd planet from the Sun</strong></div>
+                    <a class="planet-source" href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noopener noreferrer">NASA PLANET FACTS <span>↗</span></a>
+                </article>
+            </div>
+
+            <div class="planet-picker" role="group" aria-label="Select a planet">
+                <button type="button" class="planet-chip" data-planet="mercury" aria-pressed="false"><i></i>Mercury</button>
+                <button type="button" class="planet-chip" data-planet="venus" aria-pressed="false"><i></i>Venus</button>
+                <button type="button" class="planet-chip is-selected" data-planet="earth" aria-pressed="true"><i></i>Earth</button>
+                <button type="button" class="planet-chip" data-planet="mars" aria-pressed="false"><i></i>Mars</button>
+                <button type="button" class="planet-chip" data-planet="jupiter" aria-pressed="false"><i></i>Jupiter</button>
+                <button type="button" class="planet-chip" data-planet="saturn" aria-pressed="false"><i></i>Saturn</button>
+                <button type="button" class="planet-chip" data-planet="uranus" aria-pressed="false"><i></i>Uranus</button>
+                <button type="button" class="planet-chip" data-planet="neptune" aria-pressed="false"><i></i>Neptune</button>
+            </div>
+            <p class="scale-note">Distances, sizes, and orbital speeds are scaled for display.</p>
+            <p class="texture-credit">Planet textures: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a> (CC BY 4.0), based on NASA imagery.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="#top" aria-label="Back to top"><span class="brand-mark">N</span><span>NASA <b>EXPLORER</b></span></a>
+        <p>CREATED BY <strong>ELVEDIN GASHI</strong></p>
+        <a class="footer-top" href="#top">BACK TO TOP ↑</a>
+    </footer>
+
+    <aside id="gesture-panel" class="gesture-panel" hidden>
+        <div class="gesture-panel-head"><span><i class="live-dot"></i> HAND TRACKING</span><button id="gesture-stop" type="button" aria-label="Stop hand tracking">×</button></div>
+        <div class="gesture-preview">
+            <video id="gesture-video" autoplay playsinline muted></video>
+            <canvas id="gesture-canvas" aria-hidden="true"></canvas>
+            <div id="held-planet" class="held-planet" data-planet="earth" hidden aria-hidden="true">
+                <span class="held-planet-ring"></span>
+                <span class="held-planet-sphere"><span class="planet-clouds"></span></span>
+                <span class="held-planet-label">EARTH</span>
+            </div>
+            <div id="gesture-guide" class="gesture-guide" aria-hidden="true">
+                <svg viewBox="0 0 100 100" role="presentation">
+                    <g>
+                        <path d="M51 82 48 57 38 43 34 46 43 62 27 52 22 57 41 71 30 67 27 72 43 82 44 89 62 89 72 79 79 63 75 59 68 68 69 51 66 46 62 48 61 67 58 42 54 38 50 42 53 65 47 22 Q47 16 42 16 Q37 16 37 22 L39 58 35 54Z"/>
+                        <path d="M50 45 53 42 58 42 61 48M61 49 66 46 70 50M43 62 33 55"/>
+                    </g>
+                </svg>
+                <span>PLACE YOUR HAND HERE</span>
+            </div>
+        </div>
+        <p id="gesture-status" role="status" aria-live="polite">Waiting for camera access …</p>
+        <div class="gesture-calibration" role="progressbar" aria-label="Hand tracking readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gesture-progress"></span></div>
+        <small>Left hand · Index finger: ← / → image · ↓ favorite · ↑ explanation<br>Each swipe counts once. Return to the start position and hold still before the next one.</small>
+    </aside>
+
+    <dialog id="picture-dialog" class="picture-dialog" aria-labelledby="dialog-title">
+        <div id="dialog-scroll" class="dialog-scroll">
+            <button id="close-dialog" class="dialog-close" type="button" aria-label="Close">×</button>
+            <div id="dialog-media" class="dialog-media"></div>
+            <div class="dialog-actions" aria-label="Image controls">
+                <button id="dialog-prev" class="control-button" type="button" aria-label="Previous image">← <span>PREVIOUS</span></button>
+                <button id="toggle-explanation" class="control-button" type="button" aria-expanded="false">SHOW EXPLANATION</button>
+                <button id="favorite-button" class="control-button favorite-button" type="button" aria-pressed="false">☆ <span>SAVE</span></button>
+                <button id="dialog-next" class="control-button" type="button" aria-label="Next image"><span>NEXT</span> →</button>
+            </div>
+            <div class="dialog-content">
+                <p id="dialog-date" class="dialog-date"></p>
+                <h2 id="dialog-title"></h2>
+                <div id="dialog-explanation" class="dialog-explanation" hidden></div>
+                <p id="dialog-copyright" class="dialog-copyright"></p>
+                <a id="dialog-article" class="article-link" target="_blank" rel="noopener noreferrer">Open NASA original ↗</a>
+            </div>
+        </div>
+    </dialog>
+    <script type="module" src="/static/js/gestures.js"></script>
+    <script src="/static/js/main.js" defer></script>
+    <script src="/static/js/solar-system.js" defer></script>
+</body>
+</html>
